@@ -1,17 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 
-import { Logo } from "@/components/site-layout";
-import { services } from "@/lib/site-data";
-import team from "@/assets/team-lounge.jpg";
-import { useEffect, useState } from "react";
+import heroImage from "@/assets/collaboration-studio.jpg";
+import teamImage from "@/assets/team-lounge.jpg";
+import { CtaBand, Reveal, SectionHeading } from "@/components/sections";
+import { partners, processSteps, reasons, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CIS Lurano Technologies — Intelligence, Engineered" },
-      { name: "description", content: "Explore CIS Lurano Technologies: practical AI, software, cloud, automation, data and cybersecurity engineering in Accra, Ghana." },
-      { property: "og:title", content: "CIS Lurano Technologies — Intelligence, Engineered" },
+      { title: "CIS Lurano Technologies — Unlocking Tech-Driven Potential" },
+      {
+        name: "description",
+        content:
+          "CIS Lurano Technologies offers web and mobile development, AI integration, data analytics, cloud, automation and cybersecurity services in Ghana.",
+      },
+      { property: "og:title", content: "CIS Lurano Technologies — Unlocking Tech-Driven Potential" },
       { property: "og:description", content: "Practical technology, thoughtfully engineered for organisations ready to work better." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cislurano.lovable.app/" },
@@ -22,120 +26,164 @@ export const Route = createFileRoute("/")({
   component: OverviewPage,
 });
 
-const pageLinks = [
-  { to: "/about", number: "01", title: "About Us", text: "Meet the people and principles behind our work." },
-  { to: "/services", number: "02", title: "Our Services", text: "Explore six connected technology practices." },
-  { to: "/partners", number: "03", title: "Our Partners", text: "See how we approach lasting collaborations." },
-  { to: "/contact", number: "04", title: "Contact Us", text: "Tell us what you would like to build or improve." },
+const highlights = [
+  { value: "6", label: "Connected technology practices" },
+  { value: "1", label: "Accountable team, idea to launch" },
+  { value: "4", label: "Step process with clear milestones" },
 ] as const;
 
 function OverviewPage() {
-  const [dark, setDark] = useState(true);
-
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
-    const observer = new MutationObserver(() => setDark(document.documentElement.classList.contains("dark")));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <>
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 md:py-28 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-            <p className="text-sm font-medium text-muted-foreground">Digital engineering studio · Accra, Ghana</p>
-            <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-              Technology that earns its place in your business.
-            </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              We design and build AI, software and automation systems around real people, real operations and measurable outcomes.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/contact" className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-                Start a project <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link to="/services" className="inline-flex items-center rounded-lg border border-border px-6 py-3.5 font-semibold transition-colors hover:bg-secondary">
-                Explore our services
-              </Link>
-            </div>
+      {/* Hero */}
+      <section className="relative isolate overflow-hidden bg-slate-950 text-white">
+        <img src={heroImage} alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/30" />
+        <div className="mx-auto max-w-6xl px-6 pb-24 pt-20 md:pb-32 md:pt-28">
+          <p className="inline-flex animate-rise items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-medium tracking-wide text-white/85 backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-[oklch(0.82_0.14_210)]" /> Software · AI · Data — Accra, Ghana
+          </p>
+          <h1 className="mt-7 max-w-3xl animate-rise text-5xl font-bold leading-[1.05] tracking-tight [animation-delay:100ms] md:text-7xl">
+            Unlocking tech-driven <span className="text-gradient">potential.</span>
+          </h1>
+          <p className="mt-7 max-w-xl animate-rise text-lg leading-relaxed text-white/80 [animation-delay:200ms]">
+            We design and build web, mobile, AI and data solutions around real people and measurable outcomes — so your
+            organisation can do more with less effort.
+          </p>
+          <div className="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:300ms]">
+            <Link to="/contact" className="btn-primary">
+              Start a project <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-6 py-3.5 font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Explore our services
+            </Link>
           </div>
-          <div className="relative overflow-hidden rounded-xl border border-border bg-logo-bg p-6">
-            <Logo dark={dark} className="w-full" />
-          </div>
+
+          <dl className="mt-16 grid max-w-2xl animate-rise grid-cols-3 gap-6 border-t border-white/15 pt-8 [animation-delay:400ms]">
+            {highlights.map((item) => (
+              <div key={item.label}>
+                <dt className="sr-only">{item.label}</dt>
+                <dd className="font-display text-3xl font-bold md:text-4xl">{item.value}</dd>
+                <dd className="mt-1 text-xs leading-snug text-white/65 md:text-sm">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section aria-labelledby="explore-title" className="mx-auto max-w-6xl px-6 py-20">
-        <div className="max-w-2xl">
-          <p className="text-sm font-semibold text-primary">A quick look around</p>
-          <h2 id="explore-title" className="mt-3 text-3xl font-bold md:text-4xl">Everything starts with understanding your needs.</h2>
+      {/* Partners strip */}
+      <section aria-label="Organisations we work with" className="border-b border-border">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-10 md:flex-row md:justify-between">
+          <p className="shrink-0 text-sm font-medium text-muted-foreground">Trusted by organisations across Ghana</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            {partners.map((partner) => (
+              <li key={partner.name}>
+                <a
+                  href={partner.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-display text-lg font-semibold text-muted-foreground/80 transition-colors hover:text-foreground"
+                >
+                  {partner.logo ? <img src={partner.logo} alt={partner.name} className="h-8 w-auto" /> : partner.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="mt-10 grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-          {pageLinks.map((item) => (
-            <Link key={item.to} to={item.to} className="group flex min-h-56 flex-col border-b border-r border-border p-6 transition-colors hover:bg-secondary/60">
-              <span className="font-display text-sm text-muted-foreground">{item.number}</span>
-              <h3 className="mt-10 text-xl font-bold">{item.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              <ArrowRight className="mt-auto h-5 w-5 pt-1 text-primary transition-transform group-hover:translate-x-1" />
-            </Link>
+      </section>
+
+      {/* Services */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading
+            eyebrow="What we do"
+            title="Connected expertise, one accountable team."
+            description="Explore our specialised services and discover how we can help you achieve your goals with excellence."
+          />
+          <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+            View all services <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map(({ slug, title, short, icon: Icon }, index) => (
+            <Reveal key={slug} delay={(index % 3) * 90}>
+              <Link
+                to="/services"
+                hash={slug}
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-6 text-xl font-bold">{title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{short}</p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </section>
 
+      {/* Why choose us */}
       <section className="border-y border-border bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <p className="text-sm font-semibold text-primary">What we do</p>
-              <h2 className="mt-3 text-3xl font-bold md:text-4xl">Connected expertise, one accountable team.</h2>
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 lg:grid-cols-2">
+          <Reveal className="relative">
+            <img
+              src={teamImage}
+              alt="The CIS Lurano team in a relaxed project discussion"
+              loading="lazy"
+              className="aspect-[4/5] w-full rounded-2xl object-cover md:aspect-[4/3] lg:aspect-[4/5]"
+            />
+            <div className="glass absolute -bottom-6 left-6 right-6 rounded-xl p-5 sm:left-auto sm:right-6 sm:w-72">
+              <p className="font-display text-sm font-semibold">Beyond code</p>
+              <p className="mt-1 text-sm text-muted-foreground">We build lasting partnerships, not one-off projects.</p>
             </div>
-            <Link to="/services" className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
-              View all six services <ArrowUpRight className="h-4 w-4" />
+          </Reveal>
+          <div>
+            <SectionHeading eyebrow="Why choose us" title="Redefining the software experience." />
+            <ul className="mt-10 space-y-8">
+              {reasons.map((reason, index) => (
+                <Reveal as="li" key={reason.title} delay={index * 100} className="flex gap-4">
+                    <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-primary" />
+                    <div>
+                      <h3 className="text-lg font-bold">{reason.title}</h3>
+                      <p className="mt-2 leading-relaxed text-muted-foreground">{reason.text}</p>
+                    </div>
+                </Reveal>
+              ))}
+            </ul>
+            <Link to="/about" className="btn-outline mt-10">
+              More about us <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {services.slice(0, 3).map((service) => (
-              <Link key={service.title} to="/services" className="group overflow-hidden rounded-xl border border-border bg-card">
-                <div className="aspect-[16/10] overflow-hidden">
-                  <img src={service.image} alt={service.alt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold">{service.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{service.text}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
-        <img src={team} alt="The CIS Lurano team spending time together" className="aspect-[4/3] w-full rounded-xl border border-border object-cover" />
-        <div>
-          <p className="text-sm font-semibold text-primary">People first</p>
-          <h2 className="mt-3 text-3xl font-bold md:text-4xl">Good technology begins with a good working relationship.</h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">
-            We are a curious, practical team that values clear communication. You will always know what we are building, why it matters and what comes next.
-          </p>
-          <Link to="/about" className="mt-7 inline-flex items-center gap-2 font-semibold text-primary">
-            More about our team <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
+      {/* Process */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <SectionHeading
+          eyebrow="How we work"
+          title="A simple, transparent process."
+          description="You always know what we're building, why it matters and what comes next."
+          align="center"
+        />
+        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {processSteps.map((step, index) => (
+            <Reveal as="li" key={step.title} delay={index * 90} className="relative h-full rounded-2xl border border-border bg-card p-7">
+                <span className="font-display text-4xl font-bold text-primary/25">0{index + 1}</span>
+                <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+            </Reveal>
+          ))}
+        </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-20">
-        <div className="grid gap-8 rounded-xl bg-primary p-8 text-primary-foreground md:grid-cols-[1fr_auto] md:items-center md:p-12">
-          <div>
-            <p className="text-sm font-semibold opacity-80">Have something in mind?</p>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Let’s talk it through.</h2>
-            <p className="mt-4 max-w-xl opacity-85">Bring us a defined brief or an early idea. We will help you work out a sensible next step.</p>
-          </div>
-          <Link to="/contact" className="inline-flex items-center justify-center gap-2 rounded-lg bg-background px-6 py-3.5 font-semibold text-foreground">
-            Contact us <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
+      <CtaBand />
     </>
   );
 }

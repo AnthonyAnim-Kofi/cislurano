@@ -1,3 +1,5 @@
+import { BarChart3, BrainCircuit, Cloud, Code2, ShieldCheck, Workflow, type LucideIcon } from "lucide-react";
+
 import aiImage from "@/assets/service-artificial-intelligence.jpg";
 import softwareImage from "@/assets/service-software-engineering.jpg";
 import cloudImage from "@/assets/service-cloud-infrastructure.jpg";
@@ -5,48 +7,113 @@ import automationImage from "@/assets/service-intelligent-automation.jpg";
 import analyticsImage from "@/assets/service-data-analytics.jpg";
 import cybersecurityImage from "@/assets/service-cybersecurity.jpg";
 
-export const services = [
+/* ------------------------------------------------------------------ */
+/* Company details — change these once and they update site-wide.     */
+/* ------------------------------------------------------------------ */
+export const company = {
+  name: "CIS Lurano Technologies",
+  shortName: "CIS Lurano",
+  tagline: "Unlocking tech-driven potential",
+  email: "Luranoinc@gmail.com",
+  phoneDisplay: "+233 50 640 0127",
+  phoneHref: "tel:+233506400127",
+  location: "Accra, Ghana",
+} as const;
+
+export const navigation = [
+  { label: "Overview", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Services", to: "/services" },
+  { label: "Partners", to: "/partners" },
+  { label: "Contact", to: "/contact" },
+] as const;
+
+type Service = {
+  slug: string;
+  title: string;
+  short: string;
+  text: string;
+  icon: LucideIcon;
+  image: string;
+  alt: string;
+  deliverables: readonly string[];
+};
+
+export const services: readonly Service[] = [
   {
-    title: "Artificial Intelligence",
-    text: "Custom machine learning, computer vision and language tools that turn your data into useful decisions.",
-    image: aiImage,
-    alt: "Engineer working with an artificial intelligence visualisation",
-    deliverables: ["AI opportunity assessment", "Custom model development", "Responsible AI integration"],
-  },
-  {
-    title: "Software Engineering",
-    text: "Dependable web, mobile and enterprise platforms built around the way your organisation actually works.",
+    slug: "web-mobile-development",
+    title: "Web & Mobile Development",
+    short: "Fast, dependable web apps and iOS / Android apps built around how your organisation works.",
+    text: "From responsive websites to full web platforms and native-quality mobile apps, we design and build products that look great, perform well and scale with you. Every build includes search-friendly structure and user-centred design from wireframe to launch.",
+    icon: Code2,
     image: softwareImage,
     alt: "Two software developers collaborating at a workstation",
-    deliverables: ["Web and mobile applications", "Enterprise systems", "Product maintenance"],
+    deliverables: ["Websites & web applications", "iOS and Android apps", "SEO & performance optimisation", "Ongoing support and maintenance"],
   },
   {
-    title: "Cloud & Infrastructure",
-    text: "Secure, resilient cloud architecture and migrations that give your team room to grow without disruption.",
-    image: cloudImage,
-    alt: "Infrastructure engineer working in a modern server room",
-    deliverables: ["Cloud architecture", "Migration and DevOps", "Performance and reliability"],
+    slug: "artificial-intelligence",
+    title: "AI Integration",
+    short: "Chatbots, predictive models and intelligent automation woven into your existing workflows.",
+    text: "We help you put AI to work where it genuinely helps — natural language processing, computer vision, recommendation engines and predictive modelling — integrated carefully into the tools your team already uses.",
+    icon: BrainCircuit,
+    image: aiImage,
+    alt: "Engineer working with an artificial intelligence visualisation",
+    deliverables: ["AI opportunity assessment", "Chatbots & assistants", "Custom model development", "Responsible AI integration"],
   },
   {
-    title: "Intelligent Automation",
-    text: "Thoughtful automation for repetitive work, giving your people more time for customers and complex problems.",
-    image: automationImage,
-    alt: "Specialists reviewing an automated operational workflow",
-    deliverables: ["Workflow mapping", "Business process automation", "Systems integration"],
-  },
-  {
+    slug: "data-analytics",
     title: "Data & Analytics",
-    text: "Clear dashboards, reliable pipelines and practical reporting that help you understand what drives growth.",
+    short: "Turn raw data into clear dashboards and decisions you can act on with confidence.",
+    text: "Our analysts build reliable data pipelines and practical reporting that reveal trends, optimise operations and support better decisions — while handling your sensitive information with the utmost care.",
+    icon: BarChart3,
     image: analyticsImage,
     alt: "Analyst presenting business data to colleagues",
-    deliverables: ["Data pipelines", "Business dashboards", "Decision support"],
+    deliverables: ["Data pipelines", "Business dashboards", "Forecasting & insights", "Data governance"],
   },
   {
+    slug: "cloud-infrastructure",
+    title: "Cloud & Infrastructure",
+    short: "Secure, resilient cloud architecture and migrations that give you room to grow.",
+    text: "We design, migrate and run cloud environments that are cost-aware, observable and resilient, so your systems stay fast and available as demand grows.",
+    icon: Cloud,
+    image: cloudImage,
+    alt: "Infrastructure engineer working in a modern server room",
+    deliverables: ["Cloud architecture", "Migration and DevOps", "Performance and reliability", "Cost optimisation"],
+  },
+  {
+    slug: "intelligent-automation",
+    title: "Intelligent Automation",
+    short: "Automate repetitive work so your people can focus on customers and complex problems.",
+    text: "We map your processes, find the bottlenecks and automate them thoughtfully — connecting the systems you already rely on instead of replacing them.",
+    icon: Workflow,
+    image: automationImage,
+    alt: "Specialists reviewing an automated operational workflow",
+    deliverables: ["Workflow mapping", "Business process automation", "Systems integration", "Staff training"],
+  },
+  {
+    slug: "cybersecurity",
     title: "Cybersecurity",
-    text: "Practical security reviews, system hardening and monitoring to protect your operations and customer trust.",
+    short: "Practical security reviews, hardening and monitoring that protect your customers' trust.",
+    text: "We assess where you are exposed, fix what matters most first and put monitoring in place so issues are caught early — explained in plain language, without the jargon.",
+    icon: ShieldCheck,
     image: cybersecurityImage,
     alt: "Cybersecurity specialist monitoring a security dashboard",
-    deliverables: ["Security assessments", "System hardening", "Monitoring and response"],
+    deliverables: ["Security assessments", "System hardening", "Monitoring and response", "Security awareness"],
+  },
+];
+
+export const reasons = [
+  {
+    title: "Let's scale your business together",
+    text: "A skilled team of developers and strategists offering software engineering and expert product management. Our commitment goes beyond code — it's about building lasting partnerships.",
+  },
+  {
+    title: "A relentless passion for excellence",
+    text: "We turn your aspirations into achievements, delivering innovation, affordability and top-tier product management so your organisation reaches new heights.",
+  },
+  {
+    title: "Your dedicated partner in success",
+    text: "We are more than a software provider. You get clear communication, honest advice and a team that is invested in your results long after launch.",
   },
 ] as const;
 
@@ -56,3 +123,13 @@ export const processSteps = [
   { title: "Build and test", text: "We work in clear milestones, sharing progress and testing with real users." },
   { title: "Launch and improve", text: "We deploy carefully, support your team and keep improving as needs change." },
 ] as const;
+
+/**
+ * Partners shown on the Overview and Partners pages.
+ * To show a logo, import the image at the top of this file and set `logo`.
+ */
+export const partners: { name: string; location: string; url: string; logo?: string }[] = [
+  { name: "Elite College", location: "Kumasi, Ghana", url: "https://www.elitecollegeghana.com/" },
+  { name: "Lydscorn Executive Lodge", location: "Koforidua, Ghana", url: "https://www.lydscornexecutivelodge.com/" },
+  { name: "Lifevox LLC", location: "Accra, Ghana", url: "https://www.lifevoxllc.com/" },
+];

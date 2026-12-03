@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "CIS Lurano Technologies" },
-      { name: "description", content: "Cognitive intelligent systems, engineered." },
+      { name: "description", content: "Unlocking tech-driven potential with web, mobile, AI and data solutions." },
       { name: "author", content: "CIS Lurano Technologies" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
