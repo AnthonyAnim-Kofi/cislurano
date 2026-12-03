@@ -8,8 +8,8 @@ import { Reveal } from "@/components/sections";
 import { company } from "@/lib/site-data";
 
 export const Route = createFileRoute("/contact")({
-  validateSearch: (search: Record<string, unknown>): { service?: string } => ({
-    service: typeof search.service === "string" ? search.service : undefined,
+  validateSearch: (search: Record<string, unknown>): { service?: string | undefined } => ({
+    service: typeof search["service"] === "string" ? search["service"] : undefined,
   }),
   head: () => ({
     meta: [
@@ -53,7 +53,7 @@ function ContactPage() {
         image={heroImage}
       />
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-6 py-20">
         <div className="grid gap-4 sm:grid-cols-3">
           {channels.map(({ icon: Icon, label, value, href }, index) => {
             const content = (

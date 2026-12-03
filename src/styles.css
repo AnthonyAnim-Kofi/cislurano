@@ -167,7 +167,7 @@
 
 @layer base {
   :focus-visible { outline-color: var(--color-ring); }
-  [id] { scroll-margin-top: 6rem; }
+  [id] { scroll-margin-top: 8.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

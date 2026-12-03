@@ -1,4 +1,21 @@
-import { BarChart3, BrainCircuit, Cloud, Code2, ShieldCheck, Workflow, type LucideIcon } from "lucide-react";
+import {
+  BarChart3,
+  BrainCircuit,
+  Building2,
+  Cloud,
+  Code2,
+  GraduationCap,
+  HeartPulse,
+  Hotel,
+  Landmark,
+  LifeBuoy,
+  Rocket,
+  ShieldCheck,
+  ShoppingBag,
+  Users,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 
 import aiImage from "@/assets/service-artificial-intelligence.jpg";
 import softwareImage from "@/assets/service-software-engineering.jpg";
@@ -133,3 +150,53 @@ export const partners: { name: string; location: string; url: string; logo?: str
   { name: "Lydscorn Executive Lodge", location: "Koforidua, Ghana", url: "https://www.lydscornexecutivelodge.com/" },
   { name: "Lifevox LLC", location: "Accra, Ghana", url: "https://www.lifevoxllc.com/" },
 ];
+
+/** Sectors shown on the Overview page. Edit freely. */
+export const industries: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: GraduationCap, title: "Education", text: "School portals, admissions, e-learning and student records." },
+  { icon: Hotel, title: "Hospitality", text: "Booking engines, guest experiences and property websites." },
+  { icon: Landmark, title: "Finance", text: "Secure dashboards, reporting and process automation." },
+  { icon: HeartPulse, title: "Healthcare", text: "Patient records, scheduling and data-driven operations." },
+  { icon: ShoppingBag, title: "Retail & Commerce", text: "Online stores, inventory and customer insights." },
+  { icon: Building2, title: "Public & Non-profit", text: "Digital services that reach more people, more efficiently." },
+];
+
+/** Ways clients can work with us. */
+export const engagementModels: { icon: LucideIcon; title: string; text: string; points: readonly string[] }[] = [
+  {
+    icon: Rocket,
+    title: "Project delivery",
+    text: "A defined scope, timeline and budget — we take your idea from discovery to launch.",
+    points: ["Fixed milestones", "Dedicated project lead", "Launch support"],
+  },
+  {
+    icon: Users,
+    title: "Dedicated team",
+    text: "An embedded team of engineers, designers and analysts working as an extension of yours.",
+    points: ["Flexible capacity", "Your priorities, our expertise", "Weekly reporting"],
+  },
+  {
+    icon: LifeBuoy,
+    title: "Managed support",
+    text: "Ongoing care for the systems you rely on — monitoring, updates and continuous improvement.",
+    points: ["Proactive maintenance", "Security updates", "Ongoing improvements"],
+  },
+];
+
+/** Technologies shown in the strip on the Overview page. */
+export const technologies = [
+  "React",
+  "Next.js",
+  "Node.js",
+  "Python",
+  "Flutter",
+  "Swift",
+  "Kotlin",
+  "PostgreSQL",
+  "AWS",
+  "Azure",
+  "Google Cloud",
+  "TensorFlow",
+  "Power BI",
+  "Docker",
+] as const;

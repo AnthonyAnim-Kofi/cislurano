@@ -6,7 +6,7 @@ import { company, services } from "@/lib/site-data";
 const fieldClass =
   "mt-2 w-full rounded-lg border border-input bg-background px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40";
 
-export function ContactForm({ defaultService }: { defaultService?: string }) {
+export function ContactForm({ defaultService }: { defaultService?: string | undefined }) {
   const [prepared, setPrepared] = useState(false);
   const knownService = services.some((s) => s.title === defaultService) ? defaultService : "";
 

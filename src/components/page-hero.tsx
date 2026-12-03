@@ -18,30 +18,38 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-      <img src={image} alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/40" />
-      <div className="mx-auto max-w-6xl px-6 pb-20 pt-16 md:pb-28 md:pt-24">
+      <img src={image} alt="" aria-hidden className="absolute inset-0 -z-30 h-full w-full scale-105 object-cover" />
+      <div className="absolute inset-0 -z-20 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/45" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-circuit opacity-60" />
+      <div
+        aria-hidden
+        className="absolute -right-32 -top-32 -z-10 h-[28rem] w-[28rem] rounded-full bg-[oklch(0.55_0.2_255/0.35)] blur-3xl"
+      />
+      <div className="mx-auto max-w-7xl px-6 pb-20 pt-14 md:pb-28 md:pt-20">
         <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1.5 text-sm text-white/70">
+          <ol className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white/70 backdrop-blur">
             <li>
               <Link to="/" className="transition-colors hover:text-white">
                 Home
               </Link>
             </li>
             <li aria-hidden>
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRight className="h-3 w-3" />
             </li>
             <li aria-current="page" className="text-white">
               {eyebrow}
             </li>
           </ol>
         </nav>
-        <h1 className="mt-6 max-w-3xl animate-rise text-4xl font-bold leading-[1.1] md:text-6xl">{title}</h1>
-        <p className="mt-6 max-w-2xl animate-rise text-lg leading-relaxed text-white/80 [animation-delay:120ms]">
+        <h1 className="mt-7 max-w-4xl animate-rise text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
+          {title}
+        </h1>
+        <p className="mt-6 max-w-2xl animate-rise text-lg leading-relaxed text-white/75 [animation-delay:120ms] md:text-xl">
           {description}
         </p>
-        {children && <div className="mt-9 animate-rise [animation-delay:220ms]">{children}</div>}
+        {children && <div className="mt-10 animate-rise [animation-delay:220ms]">{children}</div>}
       </div>
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
     </section>
   );
 }

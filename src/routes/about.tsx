@@ -52,7 +52,7 @@ function AboutPage() {
       />
 
       {/* Mission */}
-      <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 lg:grid-cols-[1fr_1.1fr]">
+      <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-[1fr_1.1fr]">
         <Reveal>
           <img
             src={missionImage}
@@ -77,9 +77,25 @@ function AboutPage() {
         </div>
       </section>
 
+      {/* Commitment quote */}
+      <section className="relative isolate overflow-hidden bg-slate-950 text-white">
+        <div aria-hidden className="absolute inset-0 -z-10 bg-circuit opacity-50" />
+        <div aria-hidden className="absolute -right-32 top-0 -z-10 h-96 w-96 rounded-full bg-[oklch(0.55_0.2_255/0.3)] blur-3xl" />
+        <Reveal className="mx-auto max-w-5xl px-6 py-24 text-center md:py-32">
+          <p className="font-display text-7xl leading-none text-[oklch(0.82_0.14_210)]" aria-hidden>
+            &ldquo;
+          </p>
+          <blockquote className="mt-2 font-display text-2xl font-semibold leading-snug md:text-4xl">
+            Our commitment to you goes beyond code. It's about building{" "}
+            <span className="text-gradient">lasting partnerships</span> that help your organisation reach new heights.
+          </blockquote>
+          <p className="mt-8 text-sm font-medium uppercase tracking-[0.18em] text-white/60">The CIS Lurano team</p>
+        </Reveal>
+      </section>
+
       {/* Values */}
       <section className="border-y border-border bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-7xl px-6 py-24">
           <SectionHeading eyebrow="How we show up" title="Three values we put into practice." align="center" />
           <div className="mt-14 grid gap-5 md:grid-cols-3">
             {values.map(({ icon: Icon, title, text }, index) => (
@@ -98,7 +114,7 @@ function AboutPage() {
       </section>
 
       {/* Process */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="grid items-start gap-14 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="lg:sticky lg:top-28">
             <SectionHeading

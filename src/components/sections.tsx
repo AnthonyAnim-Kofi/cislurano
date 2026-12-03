@@ -25,7 +25,7 @@ export function SectionHeading({
         <span className="h-px w-6 bg-primary" aria-hidden />
         {eyebrow}
       </p>
-      <h2 id={id} className="mt-4 text-3xl font-bold leading-tight md:text-4xl">
+      <h2 id={id} className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl">
         {title}
       </h2>
       {description && <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{description}</p>}
@@ -57,7 +57,7 @@ export function Reveal({
     }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry?.isIntersecting) {
           setVisible(true);
           observer.disconnect();
         }
@@ -94,7 +94,7 @@ export function CtaBand({
   image?: string;
 }) {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
+    <section className="mx-auto max-w-7xl px-6 py-20">
       <Reveal>
         <div className="relative isolate overflow-hidden rounded-2xl bg-slate-950 px-8 py-14 text-white shadow-glow md:px-14 md:py-16">
           <img src={image} alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />

@@ -63,7 +63,7 @@ function PartnersPage() {
       />
 
       {/* Partner organisations */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionHeading
           eyebrow="Who we work with"
           title="Organisations that trust us."
@@ -107,7 +107,7 @@ function PartnersPage() {
 
       {/* Ways to partner */}
       <section className="border-y border-border bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-6 py-24">
+        <div className="mx-auto max-w-7xl px-6 py-24">
           <SectionHeading eyebrow="Ways to partner" title="Three ways we work together." align="center" />
           <div className="mt-14 grid gap-5 md:grid-cols-3">
             {partnershipTypes.map(({ icon: Icon, title, text }, index) => (
@@ -126,7 +126,7 @@ function PartnersPage() {
       </section>
 
       {/* Gallery */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section className="mx-auto max-w-7xl px-6 py-24">
         <SectionHeading
           eyebrow="Inside our collaborations"
           title="A working environment built around people."
