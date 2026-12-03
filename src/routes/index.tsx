@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, BrainCircuit, Check, CheckCircle2, ShieldChec
 import heroImage from "@/assets/collaboration-studio.jpg";
 import teamImage from "@/assets/team-lounge.jpg";
 import { CtaBand, Reveal, SectionHeading } from "@/components/sections";
+import { ServiceNav } from "@/components/service-nav";
 import { engagementModels, industries, partners, processSteps, reasons, services, technologies } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -84,9 +85,16 @@ function OverviewPage() {
             All services <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-14 grid auto-rows-[22rem] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* On phones and tablets a sticky bar follows the cards as you scroll. */}
+        <ServiceNav idPrefix="home-" className="-mx-6 mt-10 lg:hidden" />
+        <div className="mt-8 grid auto-rows-[22rem] gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {services.map(({ slug, title, short, icon: Icon, image }, index) => (
-            <Reveal key={slug} delay={(index % 3) * 90} className={cn("h-full", bentoSpans[index])}>
+            <Reveal
+              key={slug}
+              id={`home-${slug}`}
+              delay={(index % 3) * 90}
+              className={cn("h-full", bentoSpans[index])}
+            >
               <Link
                 to="/services"
                 hash={slug}
@@ -97,17 +105,17 @@ function OverviewPage() {
                   alt=""
                   aria-hidden
                   loading="lazy"
-                  className="absolute inset-0 -z-20 h-full w-full object-cover opacity-70 transition-all duration-700 group-hover:scale-105 group-hover:opacity-50"
+                  className="absolute inset-0 -z-20 h-full w-full object-cover brightness-110 saturate-110 transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/10" />
-                <span className="absolute left-7 top-7 grid h-12 w-12 place-items-center rounded-xl border border-white/15 bg-white/10 backdrop-blur-md">
+                <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent" />
+                <span className="absolute left-7 top-7 grid h-12 w-12 place-items-center rounded-xl border border-white/20 bg-slate-950/40 backdrop-blur-md">
                   <Icon className="h-6 w-6" />
                 </span>
-                <span className="absolute right-7 top-7 grid h-10 w-10 place-items-center rounded-full border border-white/20 opacity-0 transition-all duration-300 group-hover:opacity-100">
+                <span className="absolute right-7 top-7 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-slate-950/40 opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
-                <h3 className="text-2xl font-bold">{title}</h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-white/75">{short}</p>
+                <h3 className="text-2xl font-bold [text-shadow:0_2px_12px_rgb(0_0_0/0.5)]">{title}</h3>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-white/90 [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">{short}</p>
               </Link>
             </Reveal>
           ))}

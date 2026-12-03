@@ -1,13 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
-import { useEffect, useState } from "react";
 
 import heroImage from "@/assets/workspace.jpg";
 import { PageHero } from "@/components/page-hero";
+import { ServiceNav } from "@/components/service-nav";
 import { CtaBand, Reveal, SectionHeading } from "@/components/sections";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { services } from "@/lib/site-data";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -150,50 +149,3 @@ function ServicesPage() {
   );
 }
 
-/** Sticky in-page navigation that highlights the service currently in view. */
-function ServiceNav() {
-  const [active, setActive] = useState<string>(services[0]?.slug ?? "");
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting);
-        const first = visible[0];
-        if (first) setActive(first.target.id);
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    );
-    services.forEach(({ slug }) => {
-      const node = document.getElementById(slug);
-      if (node) observer.observe(node);
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <nav
-      aria-label="Jump to a service"
-      className="sticky top-16 z-30 border-b border-border bg-background/85 backdrop-blur-xl"
-    >
-      <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-3 [scrollbar-width:none]">
-        {services.map(({ slug, title, icon: Icon }) => (
-          <li key={slug} className="shrink-0">
-            <a
-              href={`#${slug}`}
-              aria-current={active === slug ? "true" : undefined}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                active === slug
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-              )}
-            >
-              <Icon className="h-4 w-4" /> {title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
