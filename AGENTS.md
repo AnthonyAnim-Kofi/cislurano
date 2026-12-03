@@ -29,4 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 # Agents
-- Single-page marketing site in src/routes/index.tsx; theme via .dark class on <html> toggled client-side, swapping dark/light logo assets.
+- Five-page marketing site (Overview, About, Services, Partners, Contact) with shared navigation and footer in src/components/site-layout.tsx; theme via .dark class on <html> toggled client-side, swapping dark/light logo assets.

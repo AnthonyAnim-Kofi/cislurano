@@ -1,7 +1,7 @@
 # Website restructuring
 
-- [ ] Create shared navigation, footer, theme switching, and reusable content.
-- [ ] Build Overview, About Us, Our Services, Our Partners, and Contact Us routes with unique metadata.
-- [ ] Add six bundled photographic service images.
-- [ ] Build the Partners page structure; real partner logos and project details await the user's uploads.
-- [ ] Verify navigation, theme switching, imagery, and production build; run tests.
+- [x] Create shared navigation, footer, theme switching, and reusable content.
+- [x] Build Overview, About Us, Our Services, Our Partners, and Contact Us routes with unique metadata.
+- [x] Add six bundled photographic service images.
+- [x] Add all five user-selected CIS Lurano images as a collaboration gallery on the Partners page.
+- [x] Verify navigation, theme switching, imagery, contact form, mobile menu, build and route tests.
