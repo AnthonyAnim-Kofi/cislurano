@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import ctaImage from "@/assets/meeting.jpg";
 import { company } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +18,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={cn(tone === "muted" && "bg-secondary", className)}>
-      <Reveal className="mx-auto max-w-7xl px-6 py-24 md:py-32 lg:px-8">{children}</Reveal>
+      <Reveal className="mx-auto max-w-[88rem] px-6 py-24 md:py-32 lg:px-8">{children}</Reveal>
     </section>
   );
 }
@@ -44,7 +42,9 @@ export function SectionHeading({
       <h2 id={id} className="mt-3 text-3xl font-semibold leading-[1.15] md:text-[2.75rem]">
         {title}
       </h2>
-      {description && <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{description}</p>}
+      {description && (
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{description}</p>
+      )}
     </div>
   );
 }
@@ -69,7 +69,10 @@ export function Reveal({
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setVisible(true);
       return;
     }
@@ -104,38 +107,69 @@ export function Reveal({
 
 /** Closing call-to-action used at the bottom of every page. */
 export function CtaBand({
-  title = "Let's talk about your project.",
-  text = "Whether you have a detailed brief or an early idea, we'll help you work out a sensible next step.",
-  image = ctaImage,
+  title = "Have a system in mind?",
+  text = "Send a message and tell us what it should do. We reply with a plain plan and price.",
 }: {
   title?: string;
   text?: string;
-  image?: string;
 }) {
   return (
-    <section className="mx-auto max-w-7xl px-6 pb-24 md:pb-32 lg:px-8">
-      <div className="relative isolate grid gap-10 overflow-hidden rounded-lg bg-ink px-8 py-14 text-ink-foreground md:grid-cols-[1fr_auto] md:items-end md:px-14 md:py-16">
-        <img src={image} alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/75 to-black/45" />
+    <section className="mx-auto max-w-[88rem] px-6 pb-12 md:pb-16 lg:px-8">
+      <div className="flex flex-col gap-8 rounded-md bg-ink px-8 py-10 text-ink-foreground md:flex-row md:items-center md:justify-between md:px-12">
         <div>
-          <h2 className="max-w-xl text-3xl font-semibold leading-tight md:text-4xl">{title}</h2>
-          <p className="mt-4 max-w-lg leading-relaxed text-ink-foreground/70">{text}</p>
+          <h2 className="text-3xl font-bold leading-tight md:text-[2.4rem]">{title}</h2>
+          <p className="mt-2 max-w-xl text-lg leading-relaxed text-ink-foreground/75">{text}</p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <a
+            href={company.whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center rounded-sm bg-brand px-6 py-3.5 text-base font-bold text-brand-foreground transition-colors hover:bg-brand/85"
+          >
+            WhatsApp {company.phoneDisplay}
+          </a>
           <Link
             to="/contact"
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-[0.9375rem] font-semibold text-slate-900 transition-colors hover:bg-white/90"
+            className="inline-flex items-center justify-center rounded-sm border border-white/25 px-6 py-3.5 text-base font-semibold transition-colors hover:bg-white/10"
           >
-            Contact us <ArrowRight className="h-4 w-4" />
+            Other ways to reach us
           </Link>
-          <a
-            href={company.phoneHref}
-            className="inline-flex items-center justify-center rounded-md border border-white/25 px-5 py-3 text-[0.9375rem] font-semibold transition-colors hover:bg-white/10"
-          >
-            {company.phoneDisplay}
-          </a>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Image slot that shows a labelled dashed box until a real image is supplied. */
+export function ImageSlot({
+  image,
+  alt,
+  label,
+  className,
+  tone = "light",
+}: {
+  image?: string | undefined;
+  alt: string;
+  label: string;
+  className?: string;
+  tone?: "light" | "dark";
+}) {
+  if (image)
+    return <img src={image} alt={alt} loading="lazy" className={cn("object-cover", className)} />;
+  return (
+    <div
+      role="img"
+      aria-label={alt}
+      className={cn(
+        "grid place-items-center border border-dashed p-4 text-center text-sm",
+        tone === "dark"
+          ? "border-white/40 bg-white/10 text-white/70"
+          : "border-foreground/40 bg-placeholder text-foreground/60",
+        className,
+      )}
+    >
+      [{label}]
+    </div>
   );
 }

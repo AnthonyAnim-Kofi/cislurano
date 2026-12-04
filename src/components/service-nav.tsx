@@ -57,7 +57,7 @@ export function ServiceNav({ idPrefix = "", className }: { idPrefix?: string; cl
     >
       <ul
         ref={listRef}
-        className="relative mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden"
+        className="relative mx-auto flex max-w-[88rem] gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {services.map(({ slug, title, icon: Icon }) => (
           <li key={slug} data-slug={slug} className="shrink-0">

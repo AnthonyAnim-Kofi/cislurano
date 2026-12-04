@@ -45,7 +45,7 @@ function ContactPage() {
         image={heroImage}
       />
 
-      <section className="mx-auto max-w-7xl px-6 pb-24 md:pb-32 lg:px-8">
+      <section className="mx-auto max-w-[88rem] px-6 pb-24 md:pb-32 lg:px-8">
         <div className="grid gap-14 pt-16 md:pt-20 lg:grid-cols-[1fr_1.6fr] lg:gap-24">
           <div>
             <dl className="divide-y divide-border border-b border-border">

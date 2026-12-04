@@ -30,7 +30,7 @@ export function PageHero({
           <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-background to-transparent" />
         </>
       )}
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-8 md:pb-24 md:pt-12 lg:px-8">
+      <div className="mx-auto max-w-[88rem] px-6 pb-16 pt-8 md:pb-24 md:pt-12 lg:px-8">
         <nav aria-label="Breadcrumb" className="animate-rise">
           <ol className="flex items-center gap-2 text-sm text-muted-foreground">
             <li>

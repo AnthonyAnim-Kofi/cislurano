@@ -66,7 +66,7 @@ function AboutPage() {
       </Section>
 
       {/* Image + quote */}
-      <section className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="mx-auto max-w-[88rem] px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-20">
           <img
             src={missionImage}

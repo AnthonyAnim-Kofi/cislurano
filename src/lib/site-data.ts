@@ -36,15 +36,73 @@ export const company = {
   phoneDisplay: "+233 50 640 0127",
   phoneHref: "tel:+233506400127",
   location: "Accra, Ghana",
+  /** WhatsApp chat link (same number as the phone line). */
+  whatsappHref: "https://wa.me/233506400127",
 } as const;
 
 export const navigation = [
-  { label: "Overview", to: "/" },
-  { label: "About Us", to: "/about" },
-  { label: "Services", to: "/services" },
-  { label: "Partners", to: "/partners" },
+  { label: "Work", to: "/partners" },
+  { label: "What we build", to: "/services" },
+  { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* Home page content. Items marked TODO still need real copy/images.  */
+/* To add a screenshot: import it at the top of this file and set     */
+/* `image`. Until then a labelled placeholder box is shown.           */
+/* ------------------------------------------------------------------ */
+
+/** "Systems that are live and in use" — real clients, running today. */
+export const work: { name: string; line: string; url?: string; image?: string }[] = [
+  { name: "LEMS", line: "TODO: one line on what it replaced" },
+  {
+    name: "Elite College",
+    line: "School website, Kumasi",
+    url: "https://www.elitecollegeghana.com/",
+  },
+  {
+    name: "Lydscorn",
+    line: "Business client, Koforidua",
+    url: "https://www.lydscornexecutivelodge.com/",
+  },
+  { name: "Lifevox", line: "Business client, Accra", url: "https://www.lifevoxllc.com/" },
+];
+
+/** "Four things we do well". */
+export const capabilities = [
+  {
+    title: "Management systems",
+    text: "Schools, colleges and organisations: records, payments, results, staff and student portals. This is where we started.",
+  },
+  {
+    title: "Business software",
+    text: "Internal tools, dashboards and websites for companies that have outgrown spreadsheets.",
+  },
+  {
+    title: "Web and mobile apps",
+    text: "Apps built around how your customers actually use their phones in Ghana.",
+  },
+  {
+    title: "AI features",
+    text: "Search, assistants and automation added to a product you already run.",
+  },
+] as const;
+
+/** Founder block on the home page. */
+export const founder: {
+  quote: string;
+  name: string;
+  title: string;
+  started: string;
+  image?: string;
+} = {
+  quote:
+    "TODO: two or three sentences in Kankam's own words — why he started, what the first system was, what the team will and will not take on.",
+  name: "Kankam",
+  title: "Founder",
+  started: "TODO: month, year",
+};
 
 type Service = {
   slug: string;
@@ -61,22 +119,34 @@ export const services: readonly Service[] = [
   {
     slug: "web-mobile-development",
     title: "Web & Mobile Development",
-    short: "Fast, dependable web apps and iOS / Android apps built around how your organisation works.",
+    short:
+      "Fast, dependable web apps and iOS / Android apps built around how your organisation works.",
     text: "From responsive websites to full web platforms and native-quality mobile apps, we design and build products that look great, perform well and scale with you. Every build includes search-friendly structure and user-centred design from wireframe to launch.",
     icon: Code2,
     image: softwareImage,
     alt: "Two software developers collaborating at a workstation",
-    deliverables: ["Websites & web applications", "iOS and Android apps", "SEO & performance optimisation", "Ongoing support and maintenance"],
+    deliverables: [
+      "Websites & web applications",
+      "iOS and Android apps",
+      "SEO & performance optimisation",
+      "Ongoing support and maintenance",
+    ],
   },
   {
     slug: "artificial-intelligence",
     title: "AI Integration",
-    short: "Chatbots, predictive models and intelligent automation woven into your existing workflows.",
+    short:
+      "Chatbots, predictive models and intelligent automation woven into your existing workflows.",
     text: "We help you put AI to work where it genuinely helps — natural language processing, computer vision, recommendation engines and predictive modelling — integrated carefully into the tools your team already uses.",
     icon: BrainCircuit,
     image: aiImage,
     alt: "Engineer working with an artificial intelligence visualisation",
-    deliverables: ["AI opportunity assessment", "Chatbots & assistants", "Custom model development", "Responsible AI integration"],
+    deliverables: [
+      "AI opportunity assessment",
+      "Chatbots & assistants",
+      "Custom model development",
+      "Responsible AI integration",
+    ],
   },
   {
     slug: "data-analytics",
@@ -86,7 +156,12 @@ export const services: readonly Service[] = [
     icon: BarChart3,
     image: analyticsImage,
     alt: "Analyst presenting business data to colleagues",
-    deliverables: ["Data pipelines", "Business dashboards", "Forecasting & insights", "Data governance"],
+    deliverables: [
+      "Data pipelines",
+      "Business dashboards",
+      "Forecasting & insights",
+      "Data governance",
+    ],
   },
   {
     slug: "cloud-infrastructure",
@@ -96,7 +171,12 @@ export const services: readonly Service[] = [
     icon: Cloud,
     image: cloudImage,
     alt: "Infrastructure engineer working in a modern server room",
-    deliverables: ["Cloud architecture", "Migration and DevOps", "Performance and reliability", "Cost optimisation"],
+    deliverables: [
+      "Cloud architecture",
+      "Migration and DevOps",
+      "Performance and reliability",
+      "Cost optimisation",
+    ],
   },
   {
     slug: "intelligent-automation",
@@ -106,17 +186,28 @@ export const services: readonly Service[] = [
     icon: Workflow,
     image: automationImage,
     alt: "Specialists reviewing an automated operational workflow",
-    deliverables: ["Workflow mapping", "Business process automation", "Systems integration", "Staff training"],
+    deliverables: [
+      "Workflow mapping",
+      "Business process automation",
+      "Systems integration",
+      "Staff training",
+    ],
   },
   {
     slug: "cybersecurity",
     title: "Cybersecurity",
-    short: "Practical security reviews, hardening and monitoring that protect your customers' trust.",
+    short:
+      "Practical security reviews, hardening and monitoring that protect your customers' trust.",
     text: "We assess where you are exposed, fix what matters most first and put monitoring in place so issues are caught early — explained in plain language, without the jargon.",
     icon: ShieldCheck,
     image: cybersecurityImage,
     alt: "Cybersecurity specialist monitoring a security dashboard",
-    deliverables: ["Security assessments", "System hardening", "Monitoring and response", "Security awareness"],
+    deliverables: [
+      "Security assessments",
+      "System hardening",
+      "Monitoring and response",
+      "Security awareness",
+    ],
   },
 ];
 
@@ -136,10 +227,22 @@ export const reasons = [
 ] as const;
 
 export const processSteps = [
-  { title: "Listen and define", text: "We learn how your organisation works and agree on the problem worth solving." },
-  { title: "Design the system", text: "We map the experience, architecture, delivery plan and measures of success." },
-  { title: "Build and test", text: "We work in clear milestones, sharing progress and testing with real users." },
-  { title: "Launch and improve", text: "We deploy carefully, support your team and keep improving as needs change." },
+  {
+    title: "Listen and define",
+    text: "We learn how your organisation works and agree on the problem worth solving.",
+  },
+  {
+    title: "Design the system",
+    text: "We map the experience, architecture, delivery plan and measures of success.",
+  },
+  {
+    title: "Build and test",
+    text: "We work in clear milestones, sharing progress and testing with real users.",
+  },
+  {
+    title: "Launch and improve",
+    text: "We deploy carefully, support your team and keep improving as needs change.",
+  },
 ] as const;
 
 /**
@@ -148,22 +251,55 @@ export const processSteps = [
  */
 export const partners: { name: string; location: string; url: string; logo?: string }[] = [
   { name: "Elite College", location: "Kumasi, Ghana", url: "https://www.elitecollegeghana.com/" },
-  { name: "Lydscorn Executive Lodge", location: "Koforidua, Ghana", url: "https://www.lydscornexecutivelodge.com/" },
+  {
+    name: "Lydscorn Executive Lodge",
+    location: "Koforidua, Ghana",
+    url: "https://www.lydscornexecutivelodge.com/",
+  },
   { name: "Lifevox LLC", location: "Accra, Ghana", url: "https://www.lifevoxllc.com/" },
 ];
 
 /** Sectors shown on the Overview page. Edit freely. */
 export const industries: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: GraduationCap, title: "Education", text: "School portals, admissions, e-learning and student records." },
-  { icon: Hotel, title: "Hospitality", text: "Booking engines, guest experiences and property websites." },
-  { icon: Landmark, title: "Finance", text: "Secure dashboards, reporting and process automation." },
-  { icon: HeartPulse, title: "Healthcare", text: "Patient records, scheduling and data-driven operations." },
-  { icon: ShoppingBag, title: "Retail & Commerce", text: "Online stores, inventory and customer insights." },
-  { icon: Building2, title: "Public & Non-profit", text: "Digital services that reach more people, more efficiently." },
+  {
+    icon: GraduationCap,
+    title: "Education",
+    text: "School portals, admissions, e-learning and student records.",
+  },
+  {
+    icon: Hotel,
+    title: "Hospitality",
+    text: "Booking engines, guest experiences and property websites.",
+  },
+  {
+    icon: Landmark,
+    title: "Finance",
+    text: "Secure dashboards, reporting and process automation.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Healthcare",
+    text: "Patient records, scheduling and data-driven operations.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Retail & Commerce",
+    text: "Online stores, inventory and customer insights.",
+  },
+  {
+    icon: Building2,
+    title: "Public & Non-profit",
+    text: "Digital services that reach more people, more efficiently.",
+  },
 ];
 
 /** Ways clients can work with us. */
-export const engagementModels: { icon: LucideIcon; title: string; text: string; points: readonly string[] }[] = [
+export const engagementModels: {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  points: readonly string[];
+}[] = [
   {
     icon: Rocket,
     title: "Project delivery",

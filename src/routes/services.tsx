@@ -68,7 +68,7 @@ function ServicesPage() {
 
       <ServiceNav />
 
-      <section className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="mx-auto max-w-[88rem] px-6 lg:px-8">
         {services.map((service, index) => (
           <article
             key={service.slug}
