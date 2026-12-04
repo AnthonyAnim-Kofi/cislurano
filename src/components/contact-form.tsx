@@ -1,10 +1,9 @@
-import { Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { company, services } from "@/lib/site-data";
 
 const fieldClass =
-  "mt-2 w-full rounded-lg border border-input bg-background px-4 py-3 text-base outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-ring/40";
+  "mt-2 w-full rounded-md border border-input bg-background px-3.5 py-3 text-base outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-foreground focus:ring-1 focus:ring-foreground";
 
 export function ContactForm({ defaultService }: { defaultService?: string | undefined }) {
   const [prepared, setPrepared] = useState(false);
@@ -34,7 +33,7 @@ export function ContactForm({ defaultService }: { defaultService?: string | unde
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
+    <form onSubmit={handleSubmit} className="rounded-lg border border-border bg-card p-6 md:p-10">
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-medium">
           Your name <span className="text-primary">*</span>
@@ -74,10 +73,10 @@ export function ContactForm({ defaultService }: { defaultService?: string | unde
           className={`${fieldClass} resize-y`}
         />
       </label>
-      <button type="submit" className="btn-primary mt-6 w-full justify-center">
-        Send message <Send className="h-4 w-4" />
+      <button type="submit" className="btn-primary mt-8 w-full justify-center sm:w-auto">
+        Send message
       </button>
-      <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
+      <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
         This opens your email app with your message ready to send. Prefer to talk?{" "}
         <a href={company.phoneHref} className="font-medium text-primary hover:underline">
           Call {company.phoneDisplay}
@@ -85,7 +84,7 @@ export function ContactForm({ defaultService }: { defaultService?: string | unde
         .
       </p>
       {prepared && (
-        <p role="status" className="mt-4 rounded-lg bg-secondary p-3 text-sm text-secondary-foreground">
+        <p role="status" className="mt-4 rounded-md bg-secondary p-3 text-sm text-secondary-foreground">
           Your email is ready. If your email app didn't open, write to us directly at{" "}
           <a href={`mailto:${company.email}`} className="font-medium text-primary underline">
             {company.email}

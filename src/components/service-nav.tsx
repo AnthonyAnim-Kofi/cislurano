@@ -53,11 +53,11 @@ export function ServiceNav({ idPrefix = "", className }: { idPrefix?: string; cl
   return (
     <nav
       aria-label="Jump to a service"
-      className={cn("sticky top-16 z-30 border-y border-border bg-background/90 backdrop-blur-xl", className)}
+      className={cn("sticky top-16 z-30 border-y border-border bg-background/95 backdrop-blur", className)}
     >
       <ul
         ref={listRef}
-        className="relative mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
+        className="relative mx-auto flex max-w-7xl gap-1.5 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] sm:px-6 lg:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {services.map(({ slug, title, icon: Icon }) => (
           <li key={slug} data-slug={slug} className="shrink-0">
@@ -68,7 +68,7 @@ export function ServiceNav({ idPrefix = "", className }: { idPrefix?: string; cl
               className={cn(
                 "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300",
                 active === slug
-                  ? "bg-primary text-primary-foreground shadow-glow"
+                  ? "bg-foreground text-background"
                   : "text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
             >

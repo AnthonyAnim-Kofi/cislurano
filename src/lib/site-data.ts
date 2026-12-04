@@ -30,7 +30,8 @@ import cybersecurityImage from "@/assets/service-cybersecurity.jpg";
 export const company = {
   name: "CIS Lurano Technologies",
   shortName: "CIS Lurano",
-  tagline: "Unlocking tech-driven potential",
+  motto: "Intelligence, Engineered.",
+  descriptor: "Cognitive Intelligent Systems",
   email: "Luranoinc@gmail.com",
   phoneDisplay: "+233 50 640 0127",
   phoneHref: "tel:+233506400127",

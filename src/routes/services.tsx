@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import heroImage from "@/assets/workspace.jpg";
 import { PageHero } from "@/components/page-hero";
+import { CtaBand, Section, SectionHeading } from "@/components/sections";
 import { ServiceNav } from "@/components/service-nav";
-import { CtaBand, Reveal, SectionHeading } from "@/components/sections";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { services } from "@/lib/site-data";
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/services")({
           "Web and mobile development, AI integration, data analytics, cloud infrastructure, intelligent automation and cybersecurity from CIS Lurano Technologies.",
       },
       { property: "og:title", content: "Our Services — CIS Lurano Technologies" },
-      { property: "og:description", content: "Six connected technology practices, from early ideas to reliable systems in production." },
+      { property: "og:description", content: "Six services, one team responsible for the result." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cislurano.lovable.app/services" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: "I'm not sure which service I need. Can you help?",
-    a: "Absolutely. Start with the problem you want to solve, not the technology. We'll recommend the simplest approach that gets you there.",
+    a: "Yes. Start with the problem you want to solve, not the technology. We'll recommend the simplest approach that gets you there.",
   },
   {
     q: "Do you work with small businesses and schools as well as large organisations?",
@@ -52,100 +52,83 @@ function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="The right expertise for the whole system."
-        description="A comprehensive suite of solutions designed around your unique needs. Our practices work together, with one team responsible for the outcome."
+        title="Six services, one team responsible for the result."
+        description="From a first website to an AI-assisted workflow, we cover the full journey — strategy, design, engineering and long-term support."
         image={heroImage}
       >
         <div className="flex flex-wrap gap-3">
           <Link to="/contact" className="btn-primary">
-            Discuss your project <ArrowRight className="h-4 w-4" />
+            Discuss your project
           </Link>
-          <a
-            href="#faq"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 py-3.5 font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
-          >
-            Read the FAQ
+          <a href="#faq" className="btn-outline">
+            Common questions
           </a>
         </div>
       </PageHero>
 
       <ServiceNav />
 
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <div className="space-y-24">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <article
-                key={service.slug}
-                id={service.slug}
-                className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16"
-              >
-                <Reveal className={index % 2 === 1 ? "lg:order-2" : ""}>
-                  <div className="relative aspect-[16/11] overflow-hidden rounded-2xl">
-                    <img
-                      src={service.image}
-                      alt={service.alt}
-                      className="h-full w-full object-cover"
-                      loading={index > 1 ? "lazy" : "eager"}
-                    />
-                    <span className="absolute left-5 top-5 rounded-full bg-slate-950/70 px-3 py-1 font-display text-xs font-semibold text-white backdrop-blur">
-                      0{index + 1}
-                    </span>
-                  </div>
-                </Reveal>
-                <Reveal delay={100}>
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-6 w-6" />
-                  </span>
-                  <h2 className="mt-5 text-3xl font-bold md:text-4xl">{service.title}</h2>
-                  <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{service.text}</p>
-                  <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-                    {service.deliverables.map((deliverable) => (
-                      <li key={deliverable} className="flex items-center gap-3 text-sm font-medium">
-                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
-                          <Check className="h-3.5 w-3.5" />
-                        </span>
-                        {deliverable}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to="/contact"
-                    search={{ service: service.title }}
-                    className="mt-8 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-                  >
-                    Enquire about {service.title} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </Reveal>
-              </article>
-            );
-          })}
-        </div>
+      <section className="mx-auto max-w-7xl px-6 lg:px-8">
+        {services.map((service, index) => (
+          <article
+            key={service.slug}
+            id={service.slug}
+            className="grid gap-10 border-b border-border py-20 last:border-b-0 md:py-28 lg:grid-cols-2 lg:items-center lg:gap-20"
+          >
+            <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+              <img
+                src={service.image}
+                alt={service.alt}
+                className="aspect-[4/3] w-full rounded-lg object-cover"
+                loading={index > 0 ? "lazy" : "eager"}
+              />
+            </div>
+            <div>
+              <span className="text-sm font-medium text-muted-foreground">0{index + 1}</span>
+              <h2 className="mt-3 text-3xl font-semibold md:text-4xl">{service.title}</h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{service.text}</p>
+              <h3 className="mt-10 text-sm font-semibold">What's included</h3>
+              <ul className="mt-4 grid gap-x-8 border-t border-border sm:grid-cols-2">
+                {service.deliverables.map((deliverable) => (
+                  <li key={deliverable} className="border-b border-border py-3 text-[0.95rem]">
+                    {deliverable}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" search={{ service: service.title }} className="link-arrow mt-8">
+                Enquire about {service.title} <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </article>
+        ))}
       </section>
 
-      <section id="faq" className="border-y border-border bg-secondary/40">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-[0.8fr_1.2fr]">
+      <Section tone="muted" id="faq">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <SectionHeading
             eyebrow="Questions"
             title="Frequently asked questions."
-            description="Can't find what you're looking for? Get in touch and we'll be happy to help."
+            description="Can't find the answer you're looking for? Get in touch and we'll be glad to help."
           />
-          <Accordion type="single" collapsible defaultValue="item-0" className="rounded-2xl border border-border bg-card px-6">
+          <Accordion type="single" collapsible defaultValue="item-0" className="border-t border-border">
             {faqs.map((faq, index) => (
-              <AccordionItem key={faq.q} value={`item-${index}`} className="last:border-b-0">
-                <AccordionTrigger className="py-5 font-display text-base font-semibold hover:no-underline">
+              <AccordionItem key={faq.q} value={`item-${index}`} className="border-border">
+                <AccordionTrigger className="py-6 text-left font-display text-lg font-semibold hover:no-underline">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="leading-relaxed text-muted-foreground">{faq.a}</AccordionContent>
+                <AccordionContent className="pb-6 text-base leading-relaxed text-muted-foreground">{faq.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         </div>
-      </section>
+      </Section>
 
-      <CtaBand title="Not sure which service you need?" text="Start with the problem, not the technology. We'll help you identify the right approach." />
+      <div className="pt-24 md:pt-32">
+        <CtaBand
+          title="Not sure which service you need?"
+          text="Start with the problem, not the technology. We'll help you work out the right approach."
+        />
+      </div>
     </>
   );
 }
-
